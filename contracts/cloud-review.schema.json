@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smart-workbench.local/contracts/cloud-review.schema.json",
+  "title": "Cloud review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "project",
+    "run",
+    "stateRevision",
+    "planVersion",
+    "step",
+    "evidenceIds",
+    "question",
+    "recommendation",
+    "confidence",
+    "reviewedAt",
+    "stateMutationAllowed"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^R[0-9]{8}T[0-9]{6}Z-[a-f0-9]{6}$"
+    },
+    "project": {
+      "type": "string"
+    },
+    "run": {
+      "type": "string"
+    },
+    "stateRevision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "planVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "step": {
+      "type": "string"
+    },
+    "evidenceIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "question": {
+      "type": "string"
+    },
+    "recommendation": {
+      "type": "string"
+    },
+    "confidence": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "reviewedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "requiredFollowup": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stateMutationAllowed": {
+      "const": false
+    }
+  }
+}

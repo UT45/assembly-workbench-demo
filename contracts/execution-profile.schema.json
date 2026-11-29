@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smart-workbench.local/contracts/execution-profile.schema.json",
+  "title": "Smart Assembly Workbench execution profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "primaryAgent",
+    "stateOwner",
+    "cloudReview",
+    "internet",
+    "evidenceTransport",
+    "runtimeSync"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "enum": [
+        "cloud",
+        "hybrid",
+        "local"
+      ]
+    },
+    "primaryAgent": {
+      "enum": [
+        "cloud-codex",
+        "local-qwen"
+      ]
+    },
+    "stateOwner": {
+      "enum": [
+        "operator",
+        "local-agent-host"
+      ]
+    },
+    "cloudReview": {
+      "enum": [
+        "disabled",
+        "on-request"
+      ]
+    },
+    "internet": {
+      "enum": [
+        "required",
+        "optional",
+        "disabled"
+      ]
+    },
+    "evidenceTransport": {
+      "enum": [
+        "local-copy",
+        "sftp"
+      ]
+    },
+    "runtimeSync": {
+      "type": "boolean"
+    }
+  }
+}

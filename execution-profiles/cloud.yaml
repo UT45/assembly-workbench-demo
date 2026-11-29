@@ -1,0 +1,8 @@
+schemaVersion: 1
+id: cloud
+primaryAgent: cloud-codex
+stateOwner: operator
+cloudReview: disabled
+internet: required
+evidenceTransport: local-copy
+runtimeSync: false

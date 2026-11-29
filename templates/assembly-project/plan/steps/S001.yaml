@@ -1,0 +1,24 @@
+schemaVersion: 1
+id: S001
+title: Prepare the unpowered workspace
+instruction: Place the board and required parts in the marked work area without connecting power.
+preconditions:
+  - power_disconnected
+relevantWiring: []
+requiredEvidence:
+  - type: overview_photo
+    mustShow:
+      - board
+      - required_parts
+      - disconnected_power
+passCriteria:
+  - required_parts_visible
+  - power_visibly_disconnected
+failureExamples:
+  - power_connection_present
+  - required_part_missing
+safety:
+  powerOnAllowed: false
+  requiredConfirmations:
+    - user_confirms_power_disconnected
+nextStep: null

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smart-workbench.local/contracts/safety.schema.json",
+  "title": "Assembly safety definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "project",
+    "status",
+    "energySources",
+    "criticalLimits",
+    "powerOnRequirements"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "project": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "validated",
+        "human-reviewed",
+        "approved"
+      ]
+    },
+    "energySources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "disconnectMethod"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nominalVoltage": {
+            "type": "number",
+            "minimum": 0
+          },
+          "maxCurrentMa": {
+            "type": "number",
+            "minimum": 0
+          },
+          "disconnectMethod": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      }
+    },
+    "criticalLimits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "limit",
+          "verification"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verification": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      }
+    },
+    "powerOnRequirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    }
+  }
+}

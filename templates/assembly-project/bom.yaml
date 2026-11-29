@@ -1,0 +1,9 @@
+schemaVersion: 1
+project: replace-project-id
+status: draft
+parts:
+  - id: BOARD1
+    description: Replace board
+    quantity: 1
+    exactPart: unknown
+    required: true

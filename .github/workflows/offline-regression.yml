@@ -1,0 +1,21 @@
+name: Offline regression
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  context-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sh operator/bootstrap.sh
+      - run: operator/.runtime/venv/bin/python -m unittest discover -s mcp/workbench-context -p 'test_*.py' -v
+      - run: operator/.runtime/venv/bin/python -m unittest discover -s tests -p 'test_*.py' -v

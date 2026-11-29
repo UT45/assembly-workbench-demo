@@ -1,0 +1,6 @@
+schemaVersion: 1
+project: replace-project-id
+version: 1
+status: draft
+steps:
+  - S001

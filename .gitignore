@@ -1,0 +1,15 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+operator/.runtime/
+operator/evidence-bridge/config.json
+operator/runtime-sync/config.json
+projects/*/runs/**
+!projects/*/runs/.gitkeep

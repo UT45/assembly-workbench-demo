@@ -1,0 +1,9 @@
+schemaVersion: 1
+project: replace-project-id
+status: draft
+energySources: []
+criticalLimits: []
+powerOnRequirements:
+  - power_disconnected_during_assembly
+  - polarity_confirmed
+  - no_unresolved_critical_blockers

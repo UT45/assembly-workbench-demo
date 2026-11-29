@@ -1,0 +1,8 @@
+schemaVersion: 1
+id: hybrid
+primaryAgent: local-qwen
+stateOwner: local-agent-host
+cloudReview: on-request
+internet: optional
+evidenceTransport: sftp
+runtimeSync: true

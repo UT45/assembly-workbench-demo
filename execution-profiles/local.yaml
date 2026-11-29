@@ -1,0 +1,8 @@
+schemaVersion: 1
+id: local
+primaryAgent: local-qwen
+stateOwner: local-agent-host
+cloudReview: disabled
+internet: disabled
+evidenceTransport: sftp
+runtimeSync: false

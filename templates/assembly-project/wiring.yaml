@@ -1,0 +1,6 @@
+schemaVersion: 1
+project: replace-project-id
+status: draft
+nets: []
+constraints:
+  - power_must_be_disconnected_during_wiring

@@ -1,0 +1,15 @@
+schemaVersion: 1
+id: replace-project-id
+title: Replace project title
+status: draft
+goal: Describe the physical result and its successful operation.
+planVersion: 1
+board: replace-board
+source:
+  type: standalone
+  path: .
+  revision: draft
+  entrypoints:
+    - README.md
+openQuestions:
+  - Replace this item with an explicit unresolved project question.

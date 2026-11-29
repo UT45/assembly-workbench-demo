@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smart-workbench.local/contracts/current-state.schema.json",
+  "title": "Assembly run current state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "revision",
+    "project",
+    "run",
+    "execution",
+    "planVersion",
+    "status",
+    "currentStep",
+    "power",
+    "completedSteps",
+    "evidence",
+    "blockers",
+    "confirmations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "project": {
+      "type": "string"
+    },
+    "run": {
+      "type": "string"
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "id",
+        "primaryAgent",
+        "stateOwner",
+        "cloudReview",
+        "internet",
+        "evidenceTransport",
+        "runtimeSync"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "id": {
+          "enum": [
+            "cloud",
+            "hybrid",
+            "local"
+          ]
+        },
+        "primaryAgent": {
+          "enum": [
+            "cloud-codex",
+            "local-qwen"
+          ]
+        },
+        "stateOwner": {
+          "enum": [
+            "operator",
+            "local-agent-host"
+          ]
+        },
+        "cloudReview": {
+          "enum": [
+            "disabled",
+            "on-request"
+          ]
+        },
+        "internet": {
+          "enum": [
+            "required",
+            "optional",
+            "disabled"
+          ]
+        },
+        "evidenceTransport": {
+          "enum": [
+            "local-copy",
+            "sftp"
+          ]
+        },
+        "runtimeSync": {
+          "type": "boolean"
+        }
+      }
+    },
+    "planVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "created",
+        "assembling",
+        "blocked",
+        "awaiting-review",
+        "complete"
+      ]
+    },
+    "currentStep": {
+      "type": "string",
+      "pattern": "^S[0-9]{3}$"
+    },
+    "power": {
+      "enum": [
+        "disconnected",
+        "connected",
+        "unknown"
+      ]
+    },
+    "completedSteps": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^S[0-9]{3}$"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "severity",
+          "message",
+          "resolved"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "warning",
+              "critical"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "resolved": {
+            "type": "boolean"
+          },
+          "resolution": {
+            "type": "string"
+          },
+          "resolvedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "confirmations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "latestEvidence": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}
